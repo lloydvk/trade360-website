@@ -30,6 +30,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
+    color-scheme: light;
     --bg:#FFFFFF;
     --bg-soft:#F7F8FB;
     --navy:#1C2130;
@@ -44,18 +45,8 @@
     --ph-a:#EDEFF4; --ph-b:#E1E4EC; --ph-border:#C6CBD8; --ph-ink:#8B93A6;
     --ph-a-dark:#2A3040; --ph-b-dark:#232837; --ph-border-dark:#454C60; --ph-ink-dark:#9AA0B4;
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#14161C; --bg-soft:#191C24; --navy:#0B0C10; --navy-2:#101319;
-      --ink:#F1F1F4; --ink-soft:#A5A9B8; --line:#2A2D36;
-      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 32px rgba(0,0,0,.45);
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#14161C; --bg-soft:#191C24; --navy:#0B0C10; --navy-2:#101319;
-    --ink:#F1F1F4; --ink-soft:#A5A9B8; --line:#2A2D36;
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 32px rgba(0,0,0,.45);
-  }
+  
+  
 
   *{ box-sizing:border-box; }
   html{ overflow-x:hidden; }
@@ -726,8 +717,8 @@
     opacity:.035; mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) body::before{ mix-blend-mode:overlay; opacity:.05; } }
-  :root[data-theme="dark"] body::before{ mix-blend-mode:overlay; opacity:.05; }
+  
+  
 
   .hero::after{
     content:""; position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden;

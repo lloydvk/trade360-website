@@ -30,6 +30,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
+    color-scheme: light;
     --bg:#FFFFFF;
     --bg-soft:#F7F8FB;
     --navy:#1C2130;
@@ -43,20 +44,8 @@
     --good:#1E9E6B;
     --good-bg:#E7F7EF;
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#14161C; --bg-soft:#191C24; --navy:#0B0C10; --navy-2:#101319;
-      --ink:#F1F1F4; --ink-soft:#A5A9B8; --line:#2A2D36;
-      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 32px rgba(0,0,0,.45);
-      --good-bg:#123326;
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#14161C; --bg-soft:#191C24; --navy:#0B0C10; --navy-2:#101319;
-    --ink:#F1F1F4; --ink-soft:#A5A9B8; --line:#2A2D36;
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 32px rgba(0,0,0,.45);
-    --good-bg:#123326;
-  }
+  
+  
 
   *{ box-sizing:border-box; }
   html{ overflow-x:hidden; }
