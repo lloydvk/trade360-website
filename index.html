@@ -2730,6 +2730,25 @@
 })();
 </script>
 
-<script src="https://admin.trade360.ai/api/public/pricing.js" defer></script>
+<script src="https://admin.trade360.ai/api/public/pricing.js" defer
+  onerror="console.error('[trade360] pricing.js failed to load — live pricing sync is down; this page is showing static fallback prices.')"></script>
+<script>
+  // Watchdog for the other failure mode: the script file loads fine (no
+  // onerror above) but its own fetch to the admin API fails or hangs, so it
+  // never dispatches t360:pricing. That used to be completely silent — the
+  // CSP block that caused it here went unnoticed for a while because nothing
+  // ever said so. Console-only on purpose: worst case this page is showing
+  // its own static fallback prices, which doesn't warrant alarming a visitor,
+  // but it should never again be invisible to whoever is debugging it.
+  (function(){
+    var sawLivePricing = false;
+    document.addEventListener('t360:pricing', function(){ sawLivePricing = true; }, { once: true });
+    window.setTimeout(function(){
+      if (!sawLivePricing) {
+        console.warn('[trade360] Live pricing never applied (no t360:pricing event within 8s) — this page may be showing static fallback prices instead of the latest admin.trade360.ai figures.');
+      }
+    }, 8000);
+  })();
+</script>
 </body>
 </html>
